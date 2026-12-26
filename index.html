@@ -3,76 +3,73 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SeDi2 — Share = Save | Trao đi để tiết kiệm</title>
+  <title>SeDi=2 — Share đi You | Hũ Vàng Cộng Đồng</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="bg-orb orb-1" aria-hidden="true"></div>
-  <div class="bg-orb orb-2" aria-hidden="true"></div>
-  <div class="bg-orb orb-3" aria-hidden="true"></div>
+  <div class="paper-pattern" aria-hidden="true"></div>
 
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand">
-        <div class="brand-logo-wrap" aria-hidden="true">
-          <div class="brand-logo">S<span>=</span>S</div>
+        <div class="brand-logo" aria-hidden="true">
+          <span class="logo-red">SeDi</span><span class="logo-indigo">=2</span>
         </div>
         <div>
-          <div class="brand-name">SeDi2 <span class="brand-pronounce">(Se Đi Chu)</span></div>
-          <div class="brand-sub">Share = Save • Trao đi là nhận lại</div>
+          <div class="brand-name">Share đi You <span class="brand-pronounce">(Se Đi Chu)</span></div>
+          <div class="brand-sub">Trao đi là nhận lại • Share = Save</div>
         </div>
       </div>
 
       <div class="topbar-actions">
-        <button id="btnOpenPost" class="btn btn-primary btn-sm">+ Đăng kèo mới</button>
-        <button id="btnOpenQR" class="btn btn-glass btn-sm">QR Demo</button>
+        <button id="btnOpenPost" class="btn btn-primary btn-sm">+ Góp kèo mới</button>
+        <button id="btnOpenQR" class="btn btn-secondary btn-sm">QR Demo</button>
         <button id="btnReset" class="btn btn-ghost btn-sm" title="Đặt lại dữ liệu mẫu">Đặt lại</button>
       </div>
     </div>
   </header>
 
   <main class="container main-content">
-    <!-- Hero + KPI -->
-    <section class="hero glass-card">
-      <div class="hero-copy">
-        <span class="pill">SeDi2 • Share = Save • Tích phước cộng đồng</span>
-        <h1>Share đi để <span class="text-gradient">Save nhiều hơn</span> trong vòng tròn bạn bè</h1>
-        <p class="hero-desc">
-          <strong>SeDi2 (Se Đi Chu)</strong> — chơi chữ từ <em>Share / Save Đi You</em>. Mua chung lấy discount nhóm 10%,
-          đổi kinh nghiệm <strong>claim bảo hiểm ↔ khai thuế</strong>, và chia sẻ tài nguyên dư dôi như
-          <strong>Google Drive 5TB</strong> hay <strong>AI quota</strong> — trao đi là nhận lại, đỡ tốn công xác thực.
-        </p>
+    <!-- Hero Artwork Banner -->
+    <section class="hero-card">
+      <div class="hero-banner">
+        <img
+          src="assets/sedi2-hero.jpg"
+          alt="SeDi=2 Share đi You — Hũ Vàng Cộng Đồng: Trao đi là nhận lại, Share = Save"
+          class="hero-artwork"
+        />
       </div>
-      <div class="kpi-grid">
-        <div class="kpi-box">
-          <div class="kpi-label">Tổng tiền tiết kiệm (nhóm)</div>
-          <div id="kpiSavings" class="kpi-value text-emerald">0đ</div>
-          <div class="kpi-meta">Cập nhật theo lượt tham gia</div>
+
+      <div class="hero-kpi-strip">
+        <div class="kpi-box kpi-gold">
+          <div class="kpi-label">🏺 Hũ Vàng Cộng Đồng (Tổng tiết kiệm)</div>
+          <div id="kpiSavings" class="kpi-value text-terracotta">0đ</div>
+          <div class="kpi-meta">Cộng dồn từ mọi lượt góp & trao đổi</div>
         </div>
         <div class="kpi-box">
-          <div class="kpi-label">Kèo đang mở</div>
-          <div id="kpiDeals" class="kpi-value">0</div>
-          <div class="kpi-meta">Mua chung • Đổi skill • Share</div>
+          <div class="kpi-label">🌾 Kèo đang mở</div>
+          <div id="kpiDeals" class="kpi-value text-indigo">0</div>
+          <div class="kpi-meta">Mua chung • Đổi kỹ năng • Share tài nguyên</div>
         </div>
         <div class="kpi-box">
-          <div class="kpi-label">Lượt ghép / Tham gia</div>
-          <div id="kpiJoins" class="kpi-value text-cyan">0</div>
-          <div class="kpi-meta">Vòng tròn đã xác thực</div>
+          <div class="kpi-label">🤝 Lượt trao đi</div>
+          <div id="kpiJoins" class="kpi-value text-sage">0</div>
+          <div class="kpi-meta">Vòng tròn bạn bè tin cậy</div>
         </div>
       </div>
     </section>
 
     <!-- AI Tips & Smart Matcher -->
-    <section class="ai-panel glass-card">
+    <section class="ai-panel card">
       <div class="section-head">
         <div>
-          <h2>✨ AI Trợ Lý Tạo Bản Tips & Ghép Kèo</h2>
-          <p class="muted">Nhập nhu cầu hoặc kỹ năng bạn đang dư — AI đề xuất mẹo tối ưu & tìm kèo hợp nhất ngay lập tức.</p>
+          <h2>✨ AI Gợi Ý Mẹo Tiết Kiệm & Ghép Kèo</h2>
+          <p class="muted">Nhập nhu cầu hoặc tài nguyên bạn đang dư — AI lập bản tips & tìm người hợp kèo trong làng ngay.</p>
         </div>
-        <span class="badge-soft">Chạy tức thì • Local AI Rules</span>
+        <span class="badge-gold">Chạy tức thì • Local AI Rules</span>
       </div>
 
       <form id="aiForm" class="ai-form">
@@ -80,7 +77,7 @@
           id="aiInput"
           type="text"
           class="input"
-          placeholder="VD: Mình muốn mua khóa học giảm 10%, cần claim bảo hiểm, hoặc dư Google Drive 5TB..."
+          placeholder="VD: Mua chung khóa học giảm 10%, cần claim bảo hiểm, hoặc dư Google Drive 5TB..."
           autocomplete="off"
         />
         <button type="submit" class="btn btn-primary">Tạo bản Tips</button>
@@ -101,11 +98,11 @@
             <div class="ai-result-title" id="aiResultTitle">Bản Tips Tối Ưu</div>
             <div class="ai-result-saving" id="aiResultSaving"></div>
           </div>
-          <button type="button" id="btnCopyTips" class="btn btn-glass btn-sm">Copy bản Tips</button>
+          <button type="button" id="btnCopyTips" class="btn btn-secondary btn-sm">Copy bản Tips</button>
         </div>
         <ul id="aiTipsList" class="tips-list"></ul>
         <div id="aiMatchedWrap" class="matched-wrap hidden">
-          <div class="matched-label">Kèo phù hợp trong vòng tròn bạn bè:</div>
+          <div class="matched-label">Kèo phù hợp đang có trong Hũ Vàng Cộng Đồng:</div>
           <div id="aiMatchedCards" class="matched-grid"></div>
         </div>
       </div>
@@ -113,7 +110,7 @@
 
     <!-- Main tabs -->
     <div class="view-tabs">
-      <button type="button" class="view-tab active" data-view="feed">Kèo cộng đồng</button>
+      <button type="button" class="view-tab active" data-view="feed">Hũ kèo cộng đồng</button>
       <button type="button" class="view-tab" data-view="value">Mô hình lợi ích 3 bên</button>
     </div>
 
@@ -131,15 +128,15 @@
 
       <div id="dealGrid" class="deal-grid"></div>
       <div id="emptyState" class="empty-state hidden">
-        Chưa tìm thấy kèo phù hợp. Hãy thử đổi từ khóa hoặc bấm <strong>+ Đăng kèo mới</strong>!
+        Chưa tìm thấy kèo phù hợp. Hãy thử đổi từ khóa hoặc bấm <strong>+ Góp kèo mới</strong>!
       </div>
     </section>
 
     <!-- Value 3 sides view (for presentation pitch) -->
     <section id="viewValue" class="hidden">
       <div class="value-grid">
-        <article class="value-card glass-card">
-          <div class="value-icon bg-emerald">👤</div>
+        <article class="value-card card">
+          <div class="value-icon bg-terracotta">👤</div>
           <h3>1. Lợi ích cho User (Người dùng)</h3>
           <ul>
             <li><strong>Tiết kiệm chi phí:</strong> Hưởng discount nhóm 10% (giải chạy, khóa học, combo Shopee), chia đều gói 5TB & AI quota.</li>
@@ -147,8 +144,8 @@
             <li><strong>Tin cậy sẵn có:</strong> Giao dịch trong vòng tròn bạn bè → giảm rủi ro & chi phí xác thực.</li>
           </ul>
         </article>
-        <article class="value-card glass-card">
-          <div class="value-icon bg-amber">🏪</div>
+        <article class="value-card card">
+          <div class="value-icon bg-gold">🏪</div>
           <h3>2. Lợi ích cho Seller / Tư vấn viên</h3>
           <ul>
             <li><strong>Qualify lead tự nhiên:</strong> Nhóm bạn cùng nhu cầu đăng ký khóa học / bảo hiểm chất lượng cao hơn lead lạnh.</li>
@@ -156,33 +153,33 @@
             <li><strong>Chốt đơn nhanh hơn:</strong> Người trong nhóm tự chia sẻ kinh nghiệm thực tế trước khi mua.</li>
           </ul>
         </article>
-        <article class="value-card glass-card">
-          <div class="value-icon bg-cyan">🌐</div>
-          <h3>3. Sức mạnh số đông & Tài nguyên dư</h3>
+        <article class="value-card card">
+          <div class="value-icon bg-sage">🌾</div>
+          <h3>3. Sức mạnh số đông & Hũ Vàng</h3>
           <ul>
             <li><strong>Càng đông càng thông minh:</strong> Nhiều case thực tế → kho tips tiết kiệm & xử lý giấy tờ ngày càng dày.</li>
-            <li><strong>Chống lãng phí tài nguyên:</strong> Google Drive 5TB dùng không hết, AI quota còn dư → biến thành giá trị thật.</li>
-            <li><strong>Kinh tế tuần hoàn cá nhân:</strong> Đổi thế mạnh của mình lấy thời gian & tiền bạc của người bên cạnh.</li>
+            <li><strong>Chống lãng phí tài nguyên:</strong> Google Drive 5TB dùng không hết, AI quota còn dư → góp chung thành giá trị thật.</li>
+            <li><strong>Trao đi là nhận lại:</strong> Đổi thế mạnh của mình lấy thời gian & tiền bạc của người bên cạnh.</li>
           </ul>
         </article>
       </div>
-      <div class="pitch-note glass-card">
-        <strong>Thông điệp cốt lõi — SeDi2 (Share = Save):</strong> Không phải mạng xã hội đại trà cho người lạ — <strong>SeDi2</strong> bắt đầu từ <em>vòng tròn tin cậy 10–50 người</em> (bạn bè, đồng nghiệp, CLB), nơi mọi người trao đi giá trị dư dôi để cùng tiết kiệm, <strong>tích phước cộng đồng và chi phí niềm tin bằng 0</strong>.
+      <div class="pitch-note card">
+        <strong>Thông điệp cốt lõi — SeDi=2 (Share đi You):</strong> Không phải mạng xã hội đại trà cho người lạ — <strong>SeDi=2</strong> bắt đầu từ <em>vòng tròn tin cậy 10–50 người</em> (bạn bè, đồng nghiệp, CLB), cùng góp nguồn lực dư dôi vào <strong>Hũ Vàng Cộng Đồng</strong>: trao đi để tiết kiệm, <strong>tích phước và chi phí niềm tin bằng 0</strong>.
       </div>
     </section>
   </main>
 
   <footer class="container footer">
-    <span>SeDi2 (Share = Save) • Demo tại Coding Camp #4 — Vibe Xong Xài Được</span>
+    <span>SeDi=2 (Share đi You • Share = Save) • Coding Camp #4</span>
     <span id="dbStatus" class="muted">Chế độ Local Demo (LocalStorage)</span>
   </footer>
 
   <!-- Modal: Đăng kèo mới -->
   <div id="modalPost" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalPostTitle">
     <div class="modal-backdrop" data-close="modalPost"></div>
-    <div class="modal-card glass-card">
+    <div class="modal-card card">
       <div class="modal-head">
-        <h3 id="modalPostTitle">Đăng kèo tối ưu mới</h3>
+        <h3 id="modalPostTitle">Góp kèo mới vào Hũ Vàng</h3>
         <button type="button" class="icon-btn" data-close="modalPost" aria-label="Đóng">✕</button>
       </div>
       <form id="postForm" class="stack-form">
@@ -224,7 +221,7 @@
         </div>
         <div class="modal-actions">
           <button type="button" class="btn btn-ghost" data-close="modalPost">Hủy</button>
-          <button type="submit" class="btn btn-primary">Đăng lên vòng tròn</button>
+          <button type="submit" class="btn btn-primary">Góp vào cộng đồng</button>
         </div>
       </form>
     </div>
@@ -233,17 +230,17 @@
   <!-- Modal: QR Demo -->
   <div id="modalQR" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalQRTitle">
     <div class="modal-backdrop" data-close="modalQR"></div>
-    <div class="modal-card glass-card qr-card">
+    <div class="modal-card card qr-card">
       <div class="modal-head">
-        <h3 id="modalQRTitle">Quét QR để trải nghiệm ngay</h3>
+        <h3 id="modalQRTitle">Quét QR vào Hũ Vàng SeDi=2</h3>
         <button type="button" class="icon-btn" data-close="modalQR" aria-label="Đóng">✕</button>
       </div>
       <div class="qr-box">
-        <img id="qrImage" alt="Mã QR truy cập SeDi2" />
+        <img id="qrImage" alt="Mã QR truy cập SeDi=2" />
       </div>
       <p id="qrUrlText" class="qr-url"></p>
       <p class="muted qr-hint">
-        Bản demo dùng <strong>LocalStorage</strong> để đảm bảo 0 lỗi khi trình chiếu. Sau buổi camp có thể nối Supabase để đồng bộ trực tiếp giữa các máy.
+        Quét mã trên điện thoại để <strong>góp kèo mới, thả tim hoặc nhận suất</strong> — màn hình sân khấu sẽ tự động đồng bộ!
       </p>
       <div class="modal-actions center">
         <button type="button" id="btnCopyUrl" class="btn btn-primary">Copy link demo</button>
