@@ -114,22 +114,40 @@ body {
   align-items: center;
   gap: 10px;
 }
+.brand-logo-wrap {
+  display: flex;
+  align-items: center;
+}
 .brand-logo {
-  width: 40px;
   height: 40px;
+  padding: 0 11px;
   border-radius: 12px;
   background: linear-gradient(135deg, var(--emerald), var(--cyan));
   color: #062118;
   font-weight: 800;
   font-size: 16px;
-  display: grid;
-  place-items: center;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
   box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+}
+.brand-logo span {
+  display: inline-block;
+  padding: 0 2px;
+  font-size: 18px;
+  color: #041b13;
 }
 .brand-name {
   font-weight: 800;
-  font-size: 17px;
+  font-size: 18px;
   letter-spacing: -0.02em;
+}
+.brand-pronounce {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6ee7b7;
 }
 .brand-sub {
   font-size: 12px;

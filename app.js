@@ -249,7 +249,7 @@
       matchedCards.innerHTML = "";
     }
 
-    lastTipsText = `[FinCircle AI Tips]\n${title}\n${savingEstimate}\n` + tips.map((t) => `- ${t}`).join("\n");
+    lastTipsText = `[SeDi2 — Share = Save | AI Tips]\n${title}\n${savingEstimate}\n` + tips.map((t) => `- ${t}`).join("\n");
     $("aiResult").classList.remove("hidden");
   }
 

@@ -1,7 +1,7 @@
 # AGENTS.md — Onboarding Note
 
 ## About
-**FinCircle** — Demo **AI Tài chính cá nhân & Vòng tròn tối ưu chi phí / tài nguyên** cho Coding Camp #4 (*Vibe Xong Xài Được cho Growth Marketers*).
+**SeDi2 (Se Đi Chu — Share = Save)** — Demo **AI Tài chính cá nhân & Vòng tròn tối ưu chi phí / tài nguyên** cho Coding Camp #4 (*Vibe Xong Xài Được cho Growth Marketers*).
 
 ## How to run & check
 - Chạy static server trong `fincircle-mvp/` (ví dụ `python -m http.server 3000` hoặc mở `index.html`).

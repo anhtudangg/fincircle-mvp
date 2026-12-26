@@ -1,7 +1,7 @@
-# SPEC.md — FinCircle (AI Tài Chính Cá Nhân & Vòng Tròn Tối Ưu Chi Phí)
+# SPEC.md — SeDi2 (Share = Save | Trao đi là nhận lại)
 
 ## 1. Goal
-Xây dựng web app **FinCircle** giúp nhóm bạn thân thiết (vòng tròn tin cậy) tối ưu chi phí, thời gian và tài nguyên dư dôi thông qua 3 cơ chế: **Rủ mua chung (lấy discount nhóm)**, **Đổi kỹ năng/kinh nghiệm (claim bảo hiểm ↔ khai thuế)**, và **Chia sẻ tài nguyên dư (Google Drive 5TB, AI quota)** — kèm **AI Tips** tự động gợi ý kèo & bản tóm tắt tiết kiệm.
+Xây dựng web app **SeDi2 (Se Đi Chu — Share/Save Đi You)** giúp nhóm bạn thân thiết (vòng tròn tin cậy) tối ưu chi phí, thời gian và tài nguyên dư dôi theo triết lý **Share = Save (trao đi là nhận lại, tích phước cộng đồng)** thông qua 3 cơ chế: **Rủ mua chung (lấy discount nhóm)**, **Đổi kỹ năng/kinh nghiệm (claim bảo hiểm ↔ khai thuế)**, và **Chia sẻ tài nguyên dư (Google Drive 5TB, AI quota)** — kèm **AI Tips** tự động gợi ý kèo & bản tóm tắt tiết kiệm.
 
 ## 2. Users
 - **User (thành viên nhóm bạn):** Tiết kiệm chi phí, thời gian và tận dụng tài nguyên đang bỏ phí.
