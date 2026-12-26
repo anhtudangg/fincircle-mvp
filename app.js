@@ -111,7 +111,7 @@
   }
 
   // Toggle join slot
-  function handleJoin(id) {
+  async function handleJoin(id) {
     const deal = state.deals.find((d) => d.id === id);
     if (!deal) return;
 
@@ -130,14 +130,24 @@
     }
     FinStore.save(state);
     renderAll();
+    try {
+      await FinStore.updateDealCounts(deal);
+    } catch {
+      showToast("Chưa đồng bộ được Supabase, đã lưu tạm cục bộ.");
+    }
   }
 
-  function handleLike(id) {
+  async function handleLike(id) {
     const deal = state.deals.find((d) => d.id === id);
     if (!deal) return;
     deal.likes += 1;
     FinStore.save(state);
     renderDeals();
+    try {
+      await FinStore.updateDealCounts(deal);
+    } catch {
+      // keep optimistic UI
+    }
   }
 
   // AI Smart Tips Generator (local rule-based engine, 0 API cost)
@@ -343,7 +353,7 @@
     el.addEventListener("click", () => closeModal(el.dataset.close));
   });
 
-  $("postForm").addEventListener("submit", (e) => {
+  $("postForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const newDeal = {
       id: "deal-" + Date.now(),
@@ -366,9 +376,32 @@
     currentFilter = "all";
     document.querySelectorAll(".filter-pill").forEach((p) => p.classList.toggle("active", p.dataset.filter === "all"));
     renderAll();
-    showToast("Đã đăng kèo mới lên vòng tròn bạn bè!");
+    try {
+      await FinStore.addDeal(newDeal);
+      showToast(FinStore.isRealtime() ? "Đã đăng & đồng bộ Realtime!" : "Đã đăng kèo mới lên vòng tròn bạn bè!");
+    } catch {
+      showToast("Đã lưu tạm cục bộ (lỗi kết nối Supabase).");
+    }
   });
 
-  // Init
+  // Init & Realtime sync
+  async function syncFromRemote() {
+    if (!FinStore.isRealtime()) {
+      $("dbStatus").textContent = "Chế độ Local Demo (LocalStorage)";
+      return;
+    }
+    try {
+      const deals = await FinStore.fetchDeals();
+      state = { deals };
+      FinStore.save(state);
+      $("dbStatus").textContent = "🟢 Realtime: Supabase Connected";
+      renderAll();
+    } catch {
+      $("dbStatus").textContent = "⚠️ Lỗi Supabase (đang dùng LocalStorage)";
+    }
+  }
+
   renderAll();
+  syncFromRemote();
+  FinStore.subscribeRealtime(syncFromRemote);
 })();

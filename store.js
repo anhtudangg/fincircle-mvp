@@ -1,7 +1,9 @@
-// Lớp dữ liệu tách riêng để mặc định chạy LocalStorage
-// Sau buổi camp có thể thay thế hàm load/save bằng Supabase 1 bảng rất nhanh.
+// Lớp dữ liệu Hybrid:
+// - Nếu đã cấu hình SUPABASE_URL & SUPABASE_ANON_KEY trong config.js -> dùng Supabase Realtime
+// - Nếu chưa cấu hình -> tự động dùng LocalStorage để demo mượt không lỗi
 
 const STORAGE_KEY = "fincircle_mvp_state_v1";
+const JOINED_KEY = "fincircle_joined_ids_v1";
 
 const SEED_DEALS = [
   {
@@ -90,13 +92,59 @@ const SEED_DEALS = [
   },
 ];
 
+function getJoinedSet() {
+  try {
+    return new Set(JSON.parse(localStorage.getItem(JOINED_KEY) || "[]"));
+  } catch {
+    return new Set();
+  }
+}
+
+function saveJoinedSet(set) {
+  try {
+    localStorage.setItem(JOINED_KEY, JSON.stringify([...set]));
+  } catch {
+    // ignore
+  }
+}
+
 function cloneSeed() {
   return {
     deals: SEED_DEALS.map((d) => ({ ...d })),
   };
 }
 
+function fromRow(row, joinedSet) {
+  return {
+    id: row.id,
+    type: row.type,
+    title: row.title,
+    desc: row.description,
+    author: row.author,
+    badge: row.badge || "",
+    savePerPerson: Number(row.save_per_person || 0),
+    joined: Number(row.joined || 0),
+    max: Number(row.max_slots || 4),
+    likes: Number(row.likes || 0),
+    tags: Array.isArray(row.tags) ? row.tags : [],
+    isJoinedByMe: joinedSet.has(row.id),
+  };
+}
+
+const cfg = window.FINCIRCLE_CONFIG || {};
+const hasSupabaseConfig =
+  Boolean(cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY) &&
+  Boolean(window.supabase && typeof window.supabase.createClient === "function");
+
+const sb = hasSupabaseConfig
+  ? window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY)
+  : null;
+
 const FinStore = {
+  isRealtime() {
+    return Boolean(sb);
+  },
+
   load() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -115,14 +163,74 @@ const FinStore = {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {
-      // Ignore quota errors in restricted browsing modes
+      // ignore
     }
   },
 
   reset() {
     const fresh = cloneSeed();
     this.save(fresh);
+    saveJoinedSet(new Set());
     return fresh;
+  },
+
+  async fetchDeals() {
+    if (!sb) return this.load().deals;
+    const { data, error } = await sb
+      .from("deals")
+      .select("*")
+      .order("created_at", { ascending: false });
+    if (error) throw error;
+    const joinedSet = getJoinedSet();
+    return (data || []).map((row) => fromRow(row, joinedSet));
+  },
+
+  async addDeal(deal) {
+    const joinedSet = getJoinedSet();
+    joinedSet.add(deal.id);
+    saveJoinedSet(joinedSet);
+
+    if (!sb) return;
+    const { error } = await sb.from("deals").insert({
+      id: deal.id,
+      type: deal.type,
+      title: deal.title,
+      description: deal.desc,
+      author: deal.author,
+      badge: deal.badge || "",
+      save_per_person: deal.savePerPerson,
+      joined: deal.joined,
+      max_slots: deal.max,
+      likes: deal.likes,
+      tags: deal.tags || [],
+    });
+    if (error) throw error;
+  },
+
+  async updateDealCounts(deal) {
+    const joinedSet = getJoinedSet();
+    if (deal.isJoinedByMe) joinedSet.add(deal.id);
+    else joinedSet.delete(deal.id);
+    saveJoinedSet(joinedSet);
+
+    if (!sb) return;
+    const { error } = await sb
+      .from("deals")
+      .update({ joined: deal.joined, likes: deal.likes })
+      .eq("id", deal.id);
+    if (error) throw error;
+  },
+
+  subscribeRealtime(onChange) {
+    if (!sb) return null;
+    return sb
+      .channel("fincircle-deals-live")
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "deals" },
+        () => onChange()
+      )
+      .subscribe();
   },
 };
 
