@@ -248,6 +248,92 @@
     </div>
   </div>
 
+  <!-- Floating Support Widget Button -->
+  <button
+    type="button"
+    id="btnSupportFab"
+    class="support-fab"
+    aria-label="Mở tổng đài hỗ trợ, báo lỗi và đề xuất"
+    title="Báo lỗi / Đề xuất / Tổng đài hỗ trợ"
+  >
+    <span class="support-fab-inner">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 13v-1a8 8 0 0 1 16 0v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <rect x="2.5" y="11.5" width="3.5" height="6" rx="1.75" fill="currentColor"/>
+        <rect x="18" y="11.5" width="3.5" height="6" rx="1.75" fill="currentColor"/>
+        <path d="M19.5 17.5a3.5 3.5 0 0 1-3.5 3.5h-2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="12.5" cy="21" r="1.4" fill="currentColor"/>
+        <path d="M8.5 10.5a3.5 3.5 0 0 1 7 0v1.5a3.5 3.5 0 0 1-3.5 3.5h-1l-2.2 1.4.4-2.1A3.48 3.48 0 0 1 8.5 12v-1.5Z" fill="currentColor"/>
+        <circle cx="10.4" cy="11.6" r="0.85" fill="#3f4b8c"/>
+        <circle cx="12.2" cy="11.6" r="0.85" fill="#3f4b8c"/>
+        <circle cx="14" cy="11.6" r="0.85" fill="#3f4b8c"/>
+      </svg>
+    </span>
+  </button>
+
+  <!-- Modal: Báo lỗi / Đề xuất / Tổng đài hỗ trợ -->
+  <div id="modalSupport" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalSupportTitle">
+    <div class="modal-backdrop" data-close="modalSupport"></div>
+    <div class="modal-card card">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalSupportTitle">Tổng đài Hỗ trợ & Góp ý SeDi=2</h3>
+          <p class="support-sub">Báo lỗi nhanh, đề xuất tính năng hoặc nhờ admin ghép kèo</p>
+        </div>
+        <button type="button" class="icon-btn" data-close="modalSupport" aria-label="Đóng">✕</button>
+      </div>
+
+      <form id="supportForm" class="stack-form">
+        <div class="support-type-grid" role="radiogroup" aria-label="Loại phản hồi">
+          <label class="support-type-opt">
+            <input type="radio" name="supportCategory" value="bug" checked />
+            <span>🐞 Báo lỗi</span>
+          </label>
+          <label class="support-type-opt">
+            <input type="radio" name="supportCategory" value="suggestion" />
+            <span>💡 Đề xuất</span>
+          </label>
+          <label class="support-type-opt">
+            <input type="radio" name="supportCategory" value="support" />
+            <span>📞 Cần hỗ trợ</span>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Nội dung chi tiết</span>
+          <textarea
+            id="supportMessage"
+            class="input textarea"
+            rows="3"
+            required
+            placeholder="VD: Khi bấm tham gia trên điện thoại bị..., hoặc mình đề xuất thêm tính năng chia tiền tự động..."
+          ></textarea>
+        </label>
+
+        <label class="field">
+          <span>Tên / Zalo / Email để phản hồi (tùy chọn)</span>
+          <input id="supportContact" class="input" type="text" placeholder="VD: Minh Anh • 090xxxxxxx" />
+        </label>
+
+        <div class="support-hotline">
+          <div class="hotline-row">
+            <strong>Kênh hỗ trợ nhanh:</strong>
+            <span>Phản hồi trong vòng 15 phút (giờ sự kiện)</span>
+          </div>
+          <div class="hotline-links">
+            <span class="hotline-pill">📧 hotro@sedi2.vn (demo)</span>
+            <span class="hotline-pill">💬 Nhóm bạn Coding Camp #4</span>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close="modalSupport">Đóng</button>
+          <button type="submit" class="btn btn-primary">Gửi phản hồi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

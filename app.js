@@ -332,6 +332,33 @@
 
   $("btnOpenPost").addEventListener("click", () => openModal("modalPost"));
   $("btnOpenQR").addEventListener("click", openQRModal);
+  $("btnSupportFab").addEventListener("click", () => openModal("modalSupport"));
+
+  $("supportForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const catEl = document.querySelector('input[name="supportCategory"]:checked');
+    const feedback = {
+      id: "fb-" + Date.now(),
+      category: catEl ? catEl.value : "support",
+      message: $("supportMessage").value.trim(),
+      contact: $("supportContact").value.trim(),
+      pageUrl: window.location.href,
+    };
+    if (!feedback.message) return;
+
+    try {
+      await FinStore.addFeedback(feedback);
+      showToast(
+        FinStore.isRealtime()
+          ? "Cảm ơn bạn! Đã gửi phản hồi về tổng đài SeDi=2."
+          : "Đã ghi nhận phản hồi (lưu tạm cục bộ)."
+      );
+    } catch {
+      showToast("Đã lưu tạm phản hồi trên máy của bạn.");
+    }
+    e.target.reset();
+    closeModal("modalSupport");
+  });
 
   $("btnReset").addEventListener("click", () => {
     state = FinStore.reset();

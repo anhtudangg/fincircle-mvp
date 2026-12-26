@@ -221,6 +221,26 @@ const FinStore = {
     if (error) throw error;
   },
 
+  async addFeedback(feedback) {
+    try {
+      const list = JSON.parse(localStorage.getItem("sedi2_feedbacks_v1") || "[]");
+      list.unshift(feedback);
+      localStorage.setItem("sedi2_feedbacks_v1", JSON.stringify(list));
+    } catch {
+      // ignore
+    }
+
+    if (!sb) return;
+    const { error } = await sb.from("feedbacks").insert({
+      id: feedback.id,
+      category: feedback.category,
+      message: feedback.message,
+      contact: feedback.contact || "",
+      page_url: feedback.pageUrl || "",
+    });
+    if (error) throw error;
+  },
+
   subscribeRealtime(onChange) {
     if (!sb) return null;
     return sb

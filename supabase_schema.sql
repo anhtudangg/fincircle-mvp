@@ -54,3 +54,25 @@ values
   ('deal-5', 'resource_share', 'Share Quota AI Pro (còn dư ~40% lượt dùng/tháng)', 'Mình chỉ dùng mạnh vào đầu tháng để làm báo cáo. Bạn nào cần dùng AI làm slide/content cuối tháng thì góp nhẹ chi phí nhé.', 'Tuấn Kiệt', 'AI Quota dư', 220000, 1, 3, 14, array['ai','quota','share','tiết kiệm','tài nguyên']),
   ('deal-6', 'group_buy', 'Gom đơn Shopee combo phụ kiện chạy bộ / văn phòng', 'Đang thiếu 180k để áp mã freeship & voucher giảm sâu 15% gian hàng Mall. Bạn nào cần tất chạy, bình nước hoặc giá đỡ laptop gửi link nhé.', 'Hà My', 'Voucher Mall 15%', 120000, 2, 4, 7, array['shopee','mua chung','voucher','freeship'])
 on conflict (id) do nothing;
+
+-- Bảng lưu Báo lỗi / Đề xuất / Yêu cầu hỗ trợ từ widget góc dưới phải
+create table if not exists public.feedbacks (
+  id text primary key,
+  category text not null check (category in ('bug', 'suggestion', 'support')),
+  message text not null,
+  contact text default '',
+  page_url text default '',
+  created_at timestamptz not null default now()
+);
+
+alter table public.feedbacks enable row level security;
+
+drop policy if exists "Allow public insert feedbacks" on public.feedbacks;
+create policy "Allow public insert feedbacks"
+  on public.feedbacks for insert
+  with check (true);
+
+drop policy if exists "Allow public read feedbacks" on public.feedbacks;
+create policy "Allow public read feedbacks"
+  on public.feedbacks for select
+  using (true);
