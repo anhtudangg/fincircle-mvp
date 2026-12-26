@@ -19,6 +19,10 @@ create table if not exists public.deals (
 -- Bật Row Level Security (RLS)
 alter table public.deals enable row level security;
 
+-- Cấp quyền truy cập bảng cho role anon/authenticated (bắt buộc trên Postgres/Supabase)
+grant usage on schema public to anon, authenticated;
+grant select, insert, update on table public.deals to anon, authenticated;
+
 -- Policy cho bản demo sự kiện (chỉ dùng anon key ở frontend, không dùng service_role!)
 drop policy if exists "Allow public read deals" on public.deals;
 create policy "Allow public read deals"
@@ -76,3 +80,5 @@ drop policy if exists "Allow public read feedbacks" on public.feedbacks;
 create policy "Allow public read feedbacks"
   on public.feedbacks for select
   using (true);
+
+grant select, insert on table public.feedbacks to anon, authenticated;

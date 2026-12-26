@@ -175,6 +175,7 @@ body {
 .btn-sm {
   padding: 8px 13px;
   font-size: 13px;
+  white-space: nowrap;
 }
 .btn-primary {
   background: linear-gradient(135deg, var(--terracotta), #d35542);
@@ -444,6 +445,10 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
+}
+.matched-item .btn {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .matched-item-title {
   font-size: 13px;
