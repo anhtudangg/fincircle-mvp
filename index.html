@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinCircle — AI Tài Chính Cá Nhân & Vòng Tròn Tối Ưu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <div class="bg-orb orb-3" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">FC</div>
+        <div>
+          <div class="brand-name">FinCircle</div>
+          <div class="brand-sub">AI Tài chính cá nhân • Vòng tròn tin cậy</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btnOpenPost" class="btn btn-primary btn-sm">+ Đăng kèo mới</button>
+        <button id="btnOpenQR" class="btn btn-glass btn-sm">QR Demo</button>
+        <button id="btnReset" class="btn btn-ghost btn-sm" title="Đặt lại dữ liệu mẫu">Đặt lại</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Hero + KPI -->
+    <section class="hero glass-card">
+      <div class="hero-copy">
+        <span class="pill">Coding Camp #4 • Growth + AI Tài chính</span>
+        <h1>Cùng vòng tròn bạn bè <span class="text-gradient">tiết kiệm & đổi tài nguyên</span> bằng AI</h1>
+        <p class="hero-desc">
+          Mua chung lấy discount nhóm 10%, đổi kinh nghiệm <strong>claim bảo hiểm ↔ khai thuế</strong>,
+          và chia sẻ tài nguyên dư dôi như <strong>Google Drive 5TB</strong> hay <strong>AI quota</strong> —
+          đỡ tốn công xác thực vì đều là bạn bè thân thiết.
+        </p>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-label">Tổng tiền tiết kiệm (nhóm)</div>
+          <div id="kpiSavings" class="kpi-value text-emerald">0đ</div>
+          <div class="kpi-meta">Cập nhật theo lượt tham gia</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Kèo đang mở</div>
+          <div id="kpiDeals" class="kpi-value">0</div>
+          <div class="kpi-meta">Mua chung • Đổi skill • Share</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Lượt ghép / Tham gia</div>
+          <div id="kpiJoins" class="kpi-value text-cyan">0</div>
+          <div class="kpi-meta">Vòng tròn đã xác thực</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Tips & Smart Matcher -->
+    <section class="ai-panel glass-card">
+      <div class="section-head">
+        <div>
+          <h2>✨ AI Trợ Lý Tạo Bản Tips & Ghép Kèo</h2>
+          <p class="muted">Nhập nhu cầu hoặc kỹ năng bạn đang dư — AI đề xuất mẹo tối ưu & tìm kèo hợp nhất ngay lập tức.</p>
+        </div>
+        <span class="badge-soft">Chạy tức thì • Local AI Rules</span>
+      </div>
+
+      <form id="aiForm" class="ai-form">
+        <input
+          id="aiInput"
+          type="text"
+          class="input"
+          placeholder="VD: Mình muốn mua khóa học giảm 10%, cần claim bảo hiểm, hoặc dư Google Drive 5TB..."
+          autocomplete="off"
+        />
+        <button type="submit" class="btn btn-primary">Tạo bản Tips</button>
+      </form>
+
+      <div class="chip-row">
+        <span class="chip-label">Gợi ý nhanh:</span>
+        <button type="button" class="chip" data-prompt="Mua chung giải chạy giảm 10%">Giải chạy</button>
+        <button type="button" class="chip" data-prompt="Cần người hướng dẫn claim bảo hiểm đổi lại khai thuế">Bảo hiểm ↔ Thuế</button>
+        <button type="button" class="chip" data-prompt="Dư 3TB Google Drive 5TB muốn share">Google Drive 5TB</button>
+        <button type="button" class="chip" data-prompt="Tìm nhóm mua khóa học Marketing hoặc Shopee">Khóa học / Shopee</button>
+        <button type="button" class="chip" data-prompt="Cần share quota AI giá rẻ">Quota AI</button>
+      </div>
+
+      <div id="aiResult" class="ai-result hidden" aria-live="polite">
+        <div class="ai-result-head">
+          <div>
+            <div class="ai-result-title" id="aiResultTitle">Bản Tips Tối Ưu</div>
+            <div class="ai-result-saving" id="aiResultSaving"></div>
+          </div>
+          <button type="button" id="btnCopyTips" class="btn btn-glass btn-sm">Copy bản Tips</button>
+        </div>
+        <ul id="aiTipsList" class="tips-list"></ul>
+        <div id="aiMatchedWrap" class="matched-wrap hidden">
+          <div class="matched-label">Kèo phù hợp trong vòng tròn bạn bè:</div>
+          <div id="aiMatchedCards" class="matched-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main tabs -->
+    <div class="view-tabs">
+      <button type="button" class="view-tab active" data-view="feed">Kèo cộng đồng</button>
+      <button type="button" class="view-tab" data-view="value">Mô hình lợi ích 3 bên</button>
+    </div>
+
+    <!-- Feed view -->
+    <section id="viewFeed">
+      <div class="filter-bar">
+        <div class="filter-pills">
+          <button type="button" class="filter-pill active" data-filter="all">Tất cả</button>
+          <button type="button" class="filter-pill" data-filter="group_buy">🛒 Mua chung</button>
+          <button type="button" class="filter-pill" data-filter="skill_swap">🤝 Đổi kỹ năng</button>
+          <button type="button" class="filter-pill" data-filter="resource_share">☁️ Share tài nguyên</button>
+        </div>
+        <input id="searchInput" type="search" class="input input-sm search-box" placeholder="Tìm nhanh kèo..." />
+      </div>
+
+      <div id="dealGrid" class="deal-grid"></div>
+      <div id="emptyState" class="empty-state hidden">
+        Chưa tìm thấy kèo phù hợp. Hãy thử đổi từ khóa hoặc bấm <strong>+ Đăng kèo mới</strong>!
+      </div>
+    </section>
+
+    <!-- Value 3 sides view (for presentation pitch) -->
+    <section id="viewValue" class="hidden">
+      <div class="value-grid">
+        <article class="value-card glass-card">
+          <div class="value-icon bg-emerald">👤</div>
+          <h3>1. Lợi ích cho User (Người dùng)</h3>
+          <ul>
+            <li><strong>Tiết kiệm chi phí:</strong> Hưởng discount nhóm 10% (giải chạy, khóa học, combo Shopee), chia đều gói 5TB & AI quota.</li>
+            <li><strong>Tiết kiệm thời gian:</strong> Người đã từng claim bảo hiểm hướng dẫn trực tiếp, đỡ mò mẫm thủ tục.</li>
+            <li><strong>Tin cậy sẵn có:</strong> Giao dịch trong vòng tròn bạn bè → giảm rủi ro & chi phí xác thực.</li>
+          </ul>
+        </article>
+        <article class="value-card glass-card">
+          <div class="value-icon bg-amber">🏪</div>
+          <h3>2. Lợi ích cho Seller / Tư vấn viên</h3>
+          <ul>
+            <li><strong>Qualify lead tự nhiên:</strong> Nhóm bạn cùng nhu cầu đăng ký khóa học / bảo hiểm chất lượng cao hơn lead lạnh.</li>
+            <li><strong>Giảm chi phí marketing:</strong> Hiệu ứng truyền miệng (referral) ngay trong nhóm nhỏ đáng tin cậy.</li>
+            <li><strong>Chốt đơn nhanh hơn:</strong> Người trong nhóm tự chia sẻ kinh nghiệm thực tế trước khi mua.</li>
+          </ul>
+        </article>
+        <article class="value-card glass-card">
+          <div class="value-icon bg-cyan">🌐</div>
+          <h3>3. Sức mạnh số đông & Tài nguyên dư</h3>
+          <ul>
+            <li><strong>Càng đông càng thông minh:</strong> Nhiều case thực tế → kho tips tiết kiệm & xử lý giấy tờ ngày càng dày.</li>
+            <li><strong>Chống lãng phí tài nguyên:</strong> Google Drive 5TB dùng không hết, AI quota còn dư → biến thành giá trị thật.</li>
+            <li><strong>Kinh tế tuần hoàn cá nhân:</strong> Đổi thế mạnh của mình lấy thời gian & tiền bạc của người bên cạnh.</li>
+          </ul>
+        </article>
+      </div>
+      <div class="pitch-note glass-card">
+        <strong>Điểm khác biệt khi pitch:</strong> Không phải mạng xã hội đại trà cho người lạ — <strong>FinCircle</strong> bắt đầu từ <em>vòng tròn tin cậy 10–50 người</em> (bạn bè, đồng nghiệp, CLB), nơi mọi người đã biết mặt nhau nên <strong>giao dịch nhanh, tỷ lệ hoàn tất cao và chi phí niềm tin bằng 0</strong>.
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <span>FinCircle MVP • Demo tại Coding Camp #4 (Vibe Xong Xài Được)</span>
+    <span class="muted">Lưu trữ cục bộ (LocalStorage) • Sẵn sàng cắm Supabase real-time</span>
+  </footer>
+
+  <!-- Modal: Đăng kèo mới -->
+  <div id="modalPost" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalPostTitle">
+    <div class="modal-backdrop" data-close="modalPost"></div>
+    <div class="modal-card glass-card">
+      <div class="modal-head">
+        <h3 id="modalPostTitle">Đăng kèo tối ưu mới</h3>
+        <button type="button" class="icon-btn" data-close="modalPost" aria-label="Đóng">✕</button>
+      </div>
+      <form id="postForm" class="stack-form">
+        <label class="field">
+          <span>Loại kèo</span>
+          <select id="postType" class="input" required>
+            <option value="group_buy">🛒 Mua chung / Săn discount nhóm</option>
+            <option value="skill_swap">🤝 Đổi kỹ năng (Barter)</option>
+            <option value="resource_share">☁️ Chia sẻ tài nguyên dư dôi</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Tiêu đề ngắn gọn</span>
+          <input id="postTitle" class="input" type="text" required placeholder="VD: Mua chung khóa học SQL giảm 10%" />
+        </label>
+        <label class="field">
+          <span>Mô tả / Cách trao đổi</span>
+          <textarea id="postDesc" class="input textarea" required rows="3" placeholder="VD: Đang có 2/5 người, đủ 5 người sẽ lấy mã nhóm giảm 10%..."></textarea>
+        </label>
+        <div class="form-row">
+          <label class="field">
+            <span>Người đăng (tên/biệt danh)</span>
+            <input id="postAuthor" class="input" type="text" required placeholder="VD: Minh Anh" />
+          </label>
+          <label class="field">
+            <span>Tiết kiệm ước tính / người (VNĐ)</span>
+            <input id="postSave" class="input" type="number" min="0" step="10000" required value="150000" />
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>Tổng số suất (slot)</span>
+            <input id="postMax" class="input" type="number" min="1" max="50" required value="4" />
+          </label>
+          <label class="field">
+            <span>Ghi chú thêm (tùy chọn)</span>
+            <input id="postBadge" class="input" type="text" placeholder="VD: Giảm 10% / Đổi 1-1" />
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close="modalPost">Hủy</button>
+          <button type="submit" class="btn btn-primary">Đăng lên vòng tròn</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: QR Demo -->
+  <div id="modalQR" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalQRTitle">
+    <div class="modal-backdrop" data-close="modalQR"></div>
+    <div class="modal-card glass-card qr-card">
+      <div class="modal-head">
+        <h3 id="modalQRTitle">Quét QR để trải nghiệm ngay</h3>
+        <button type="button" class="icon-btn" data-close="modalQR" aria-label="Đóng">✕</button>
+      </div>
+      <div class="qr-box">
+        <img id="qrImage" alt="Mã QR truy cập FinCircle" />
+      </div>
+      <p id="qrUrlText" class="qr-url"></p>
+      <p class="muted qr-hint">
+        Bản demo dùng <strong>LocalStorage</strong> để đảm bảo 0 lỗi khi trình chiếu. Sau buổi camp có thể nối Supabase để đồng bộ trực tiếp giữa các máy.
+      </p>
+      <div class="modal-actions center">
+        <button type="button" id="btnCopyUrl" class="btn btn-primary">Copy link demo</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
